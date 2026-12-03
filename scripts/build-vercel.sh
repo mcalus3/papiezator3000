@@ -13,11 +13,6 @@ fi
 
 rustup toolchain install 1.85 --profile minimal --target wasm32-unknown-unknown
 
-if ! command -v trunk >/dev/null 2>&1; then
-    mkdir -p "$CARGO_HOME/bin"
-    curl -fsSL \
-        https://github.com/thedodd/trunk/releases/download/v0.21.14/trunk-x86_64-unknown-linux-gnu.tar.gz \
-        | tar -xz -C "$CARGO_HOME/bin" trunk
-fi
+cargo install --locked trunk --version 0.21.14
 
 trunk build --release --public-url /
